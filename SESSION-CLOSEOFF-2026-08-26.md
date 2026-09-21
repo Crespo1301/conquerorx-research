@@ -117,7 +117,7 @@ Same as prior session, restated for standing rule visibility:
 
 ## Repo state snapshot
 
-- **Location:** `/home/cresp3/Kings/docs/conquerorx/`
+- **Location:** `/home/cresp3/Kings/repos/conquerorx-research/`
 - **GitHub:** [Crespo1301/conquerorx-research](https://github.com/Crespo1301/conquerorx-research) (public)
 - **Doc count:** 38 (README + 00-37 numbered)
 - **CHM coverage:** 30 of 30 top-level sections (100%)
@@ -136,7 +136,7 @@ doc" workflow no longer applies. Instead:
 2. Otherwise, pick from the Optional enhancement work list
 3. To publish a v2026.08.26 release bundling docs 32-37:
    ```bash
-   cd /home/cresp3/Kings/docs/conquerorx
+   cd /home/cresp3/Kings/repos/conquerorx-research
    gh release create session-closeoff-2026-08-26 \
      --repo Crespo1301/conquerorx-research \
      --title "v2026.08.26: docs 32-37, CHM coverage complete" \

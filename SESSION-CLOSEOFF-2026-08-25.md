@@ -102,7 +102,7 @@ Six more docs would give the repo full CHM coverage.
 
 ## Repo state snapshot
 
-- **Location:** `/home/cresp3/Kings/docs/conquerorx/`
+- **Location:** `/home/cresp3/Kings/repos/conquerorx-research/`
 - **GitHub:** [Crespo1301/conquerorx-research](https://github.com/Crespo1301/conquerorx-research) (public)
 - **Doc count:** 32 (README + 00-31)
 - **Total commits on main:** run `git log --oneline | wc -l` for
@@ -113,7 +113,7 @@ Six more docs would give the repo full CHM coverage.
 
 ## Pickup instructions for next session
 
-1. `cd /home/cresp3/Kings/docs/conquerorx && git status && git log --oneline -5`
+1. `cd /home/cresp3/Kings/repos/conquerorx-research && git status && git log --oneline -5`
    to confirm state
 2. Read `README.md` doc map to see where 31 sits in the flow
 3. Pick a doc from the "High-value CHM sections still uncovered"

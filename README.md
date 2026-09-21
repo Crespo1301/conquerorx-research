@@ -20,6 +20,23 @@ files on a live install at `C:\QDesk\Bin\`.
 | **Live customer target** | Kings Seaport bowling center (real ConquerorX terminal) |
 | **Live Kings version (confirmed 2026-08-26)** | 15.17.2.0, installed 2026-08-25, one patch generation behind the 15.18.0+22859 dev pin above |
 
+## Current working state
+
+- **Canonical workspace:** `/home/cresp3/Kings/repos/conquerorx-research/`
+- **Reference coverage:** the 00-37 document set covers all 30 top-level CHM
+  areas from the studied installation.
+- **Current live follow-up:** incident C2, lanes 9/10 TCS "Lift Err", remains
+  open in `13-operations-troubleshooting.md`. It is a pinsetter/mechanical
+  issue, not a software change request.
+- **Active integration path:** the separate
+  `../kings-morning-reservations-builder/` repository creates human-reviewed
+  Excel imports from Tripleseat exports. The next technical gate is a controlled
+  terminal test, not direct database access or unattended automation.
+
+This repository is public. Record only sanitized observations and public or
+approved documentation. Never commit Kings guest, employee, event, payment,
+credential, network, or internal-screen data.
+
 ## Document map
 
 Start with `00-executive-summary.md`. Every subsequent doc is a deep-dive into
