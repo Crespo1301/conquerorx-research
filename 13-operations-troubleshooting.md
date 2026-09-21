@@ -462,8 +462,17 @@ normally.
 - **Lane / terminals:** lane 16, part of the 15/16 pod
 - **Symptom:** lane initially completed several frames, then stopped
   acknowledging throws. Pins stayed knocked down without scoring, ball
-  return progression, pin reset, or advancing the game frame.
+  return progression, pin reset, or advancing the game frame. The ball
+  return did not work, the pinsetter did not cycle, and the lane console
+  did not show an obvious issue; it stayed in a waiting-for-throw state.
 - **Exact message text:** not captured.
+- **Back-end hardware indicator:** staff observed a metal back-end box
+  with power/status indicators and lights 6, 7, and 8 flashing. Public
+  EDGE String owner-manual snippets identify LEDs 6, 7, and 8 flashing
+  as **Ball Lift is in Safe Mode**, caused by failed calibration, with a
+  power cycle listed as the correction. Treat this as a strong lead, but
+  confirm against the exact Kings hardware label/manual before declaring
+  it final.
 - **In-progress activity:** normal bowling session after guests were moved
   from lane 15 due to the right-bumper issue.
 - **Recovery action so far:** lane removed from service for the evening
@@ -476,10 +485,11 @@ normally.
 
 | Category | Status | Evidence / reason |
 |---|---|---|
-| Ball-detect / throw-detection hardware | **Likely** | The lane stopped acknowledging throws at all, so the system may not have seen the ball event needed to progress scoring and reset behavior. Needs confirmation from lane-grid state and hardware indicators. |
-| Scoring detection / pin-recognition camera | **Likely** | Pins stayed down without scoring or frame advance. A camera/read failure could prevent the system from accepting pinfall, though the simultaneous lack of reset/progression may also point earlier in the chain. |
-| Pinsetter communication / lane controller issue | **Likely** | No pin reset or ball-return progression suggests the score console, lane controller, and pinsetter may not have completed the normal throw cycle. |
-| Score console frozen / lane UI state issue | **Unknown** | We do not know whether the console UI was responsive, whether it showed a warning, or whether it needed a reboot. |
+| Ball lift safe mode / failed calibration | **Likely** | The exact observed indicator pattern, lights 6-8 flashing on a back-end power/status box, matches public EDGE String owner-manual snippets for "Ball Lift is in Safe Mode" after calibration failed. This also matches the operational symptom: ball return did not progress, pinsetter did not cycle, and Conqueror appeared to keep waiting for a throw. |
+| Ball-detect / throw-progression hardware | **Likely** | The lane stopped acknowledging throws and stayed in a waiting-for-throw state. If the ball lift or related sensor path is in safe mode, the lane may never complete the normal thrown-ball sequence that lets scoring, reset, and frame advance continue. |
+| Pinsetter communication / lane controller handoff | **Possible secondary effect** | No pin reset or ball-return progression suggests the controller did not complete the normal sequence to command the pinsetter. Current evidence points first to the ball lift/sensor path, not necessarily a failed pinsetter motor. |
+| Scoring detection / pin-recognition camera | **Less likely from updated evidence** | Pins stayed down without scoring, but the console also showed no error and the lane behaved as if no valid throw had completed. That points earlier than camera scoring, toward ball lift / throw detection / controller state. |
+| Score console frozen / lane UI state issue | **Unlikely from updated evidence** | The console did not display an error, but the symptom was not a visible UI crash. It appeared to remain logically active while waiting for a throw event that never completed. |
 | Pod/network issue affecting lanes 15/16 | **Unknown** | Lane 15 had a mechanical bumper issue and lane 16 had a throw-recognition/reset issue. They share a pod, power/network/controller dependencies may matter, but current evidence does not prove a shared root cause. |
 | Reservation import / front-desk opening data | **Unlikely from current evidence** | The lane played several frames first, then failed mid-session. That points away from reservation setup and toward live lane hardware/communication. |
 
@@ -491,14 +501,16 @@ normally.
 2. Capture the score-console state: responsive or frozen, current frame,
    any warning text, whether bowler input works, and whether a mechanic
    call can be raised.
-3. Note whether the ball return continues operating independently of
-   scoring.
-4. Note whether the pinsetter attempts any cycle after a throw.
-5. Note whether thrown balls are detected by any on-screen indicator,
+3. Check the back-end power/status box without opening it or touching
+   wiring. Record the exact label on the box and which numbered lights
+   are flashing, solid, or off.
+4. Note whether the ball return / ball lift operates at all.
+5. Note whether the pinsetter attempts any cycle after a throw.
+6. Note whether thrown balls are detected by any on-screen indicator,
    sound, or scoring attempt.
-6. Compare lane 15 state at the same time, but keep lane 15 and lane 16
+7. Compare lane 15 state at the same time, but keep lane 15 and lane 16
    incident records separate unless the lane grid shows a shared warning.
-7. Avoid repeated manual cycles if pins, strings, or balls are in an
+8. Avoid repeated manual cycles if pins, strings, or balls are in an
    unsafe state. Use manager/maintenance escalation.
 
 **Information to capture for maintenance / QubicaAMF:**
@@ -507,16 +519,19 @@ normally.
   moment
 - Exact score-console text, icons, or absence of warnings
 - Whether the console is responsive
-- Whether ball return runs, stalls, or queues balls
+- Exact back-end box label and LED pattern, especially whether lights
+  6, 7, and 8 are flashing together
+- Whether ball return / ball lift runs, stalls, or queues balls
 - Whether pinsetter cycles manually from authorized controls
 - Whether TCS records a call, and its exact error description if present
 - Whether any no-comms or reboot behavior occurs
 - What recovery actions were attempted and what changed after each one
 
 **Recommended priority:** **Urgent.** This produced a fully unusable lane
-after several frames and could reflect detection, controller, pinsetter
-communication, or pod dependency trouble. Escalate before returning the
-lane to guest play.
+after several frames. Updated evidence points most strongly to the ball
+lift / throw-progression hardware entering safe mode, with lane-controller
+handoff and pinsetter cycling blocked as a downstream effect. Escalate
+before returning the lane to guest play.
 
 ---
 
@@ -561,12 +576,15 @@ lane is used again, especially to see whether the bumper motor is trying to
 move and whether the rear support or linkage is still intact.
 
 Lane 16 is the one I would treat as the most urgent. The lane worked for a few
-frames, then stopped registering throws. The pins stayed down and the game did
-not score, reset the pins, return to normal ball progression, or advance the
-frame. If this happens again, the most helpful thing to capture before trying
-resets would be what the front-desk lane grid shows, what the lane console
-shows, whether the console is still responsive, whether the ball return keeps
-working, and whether the pinsetter tries to cycle at all.
+frames, then stopped registering throws. The pins stayed down, the ball return
+did not work, the pinsetter did not cycle, and the game did not score or
+advance the frame. The lane console did not show an obvious error; it stayed
+stuck like it was still waiting for the next throw. We also saw a back-end
+power/status box with lights 6, 7, and 8 flashing, which appears to line up
+with a ball-lift safe-mode or calibration failure condition. My best read is
+that the issue starts around the ball lift / throw-progression hardware, and
+the scoring and pinsetter cycle are not happening because the lane never sees
+the throw sequence complete.
 
 I am keeping lanes 15 and 16 separate for now. They are paired, so it is worth
 checking shared power, network, controller, or pod-related equipment, but the

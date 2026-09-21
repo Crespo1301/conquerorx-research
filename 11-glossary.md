@@ -78,6 +78,7 @@ Which scoring gen a center runs is chosen at install time (see
 |---|---|
 | **Pinsetter** | The machine that resets pins after each frame. Physical AMF hardware. |
 | **Pindeck** | The deck where pins stand. |
+| **Ball lift** | Back-end mechanism that moves returned balls through the lift/return path. If it enters safe mode, a lane may fail to complete the throw progression even while the console remains on. |
 | **Bumpers** | Retractable barriers along the gutters (usually for kids). |
 | **Lane grid** | The lane-status visualization in the front-desk UI. |
 | **Pod** | A physical pair of lanes sharing hardware (score console, pinsetter controller). Lanes 13/14, 15/16, etc. |
