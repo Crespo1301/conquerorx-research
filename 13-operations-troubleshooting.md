@@ -336,6 +336,247 @@ Comms.
 
 ---
 
+### C3: Lane 9 rear-pin ball-pocket string tangle (OPEN)
+
+- **When:** latest observed shift, exact time intentionally not logged in
+  this public repo
+- **Lane / terminals:** lane 9
+- **Symptom:** a rear pin can fall into the ball pocket and create a
+  pin/string tangle. Staff have observed this as a recurring lane-9
+  problem rather than a one-off reset delay.
+- **Exact message text:** not captured. Unknown whether TCS generated a
+  formal fault code during the tangle.
+- **In-progress activity:** normal bowling session, details intentionally
+  not logged
+- **Recovery action so far:** manual staff response. Technician-confirmed
+  repair not yet documented.
+- **Guest impact:** lane disruption; exact guest details intentionally not
+  logged
+- **Status:** open. Keep separate from C2 "Lift Err" unless a technician
+  confirms the same mechanism or setup issue connects them.
+
+**Working assessment:**
+
+| Category | Status | Evidence / reason |
+|---|---|---|
+| Mechanical string tension / setup | **Likely** | Supervisor/staff observation: lane 9 strings appear noticeably looser than comparable lanes. Loose string behavior could plausibly make rear-pin movement and tangling less controlled, but this is not a confirmed diagnosis. |
+| Pinsetter alignment / pin travel path | **Likely** | The recurring failure starts with a rear pin entering the ball pocket. The pocket, curtain, sweep, string routing, or pinsetter geometry should be compared against a known-good lane. |
+| Scoring detection / software | **Unlikely from current evidence** | The reported failure is physical pin/string entanglement. No lane-grid "No Comms", scoring-console crash, or software error has been captured for this incident. |
+| Shared pod/network issue | **Unknown / no evidence yet** | Lane 9 shares a physical area with lane 10, but this symptom is lane-specific so far. Do not merge with pod-level comms patterns without lane-grid evidence. |
+
+**Safe supervisor-level checks next occurrence:**
+
+1. Stop guest play and keep hands clear of moving pinsetter parts.
+2. Record whether the lane grid shows normal, TCS active, no comms,
+   out-of-order, or another exact state.
+3. Record whether the scoring console continues responding to touch input.
+4. Record whether the ball return continues operating.
+5. From a safe viewing position, note which pin entered the ball pocket,
+   whether strings look twisted or slack, and whether the tangle clears
+   after a normal reset.
+6. Compare visually against a known-good lane only while the machinery is
+   stopped or safe to inspect. Do not adjust tension or alignment unless
+   maintenance or a technician authorizes it.
+
+**Information to capture for maintenance / QubicaAMF:**
+
+- Lane number and recurrence count for the shift
+- Exact TCS code or lane-grid warning, if any
+- Whether the same rear pin position tangles each time
+- Whether lane 10 shows any related behavior
+- Photos or video only if Kings management approves the capture and
+  storage path; do not commit media to GitHub
+- Technician measurement or comparison of string tension against a
+  known-good lane
+- Technician finding: tension, routing, ball-pocket clearance, pinsetter
+  alignment, worn part, or other cause
+
+**Recommended priority:** **High mechanical follow-up.** It may not be as
+urgent as a fully dead lane, but recurring pin/string tangles can create
+repeat guest disruption and could worsen if the root cause is tension,
+wear, or alignment.
+
+---
+
+### C4: Lane 15 right bumper failed to rise (OPEN)
+
+- **When:** latest observed shift, exact time intentionally not logged in
+  this public repo
+- **Lane / terminals:** lane 15, right bumper
+- **Symptom:** right bumper failed to rise. Visual inspection suggested a
+  component may have snapped.
+- **Exact message text:** none captured.
+- **In-progress activity:** normal bowling session. Guests were moved off
+  lane 15.
+- **Recovery action so far:** lane removed from service for the evening
+  after the right bumper did not return to usable behavior.
+- **Guest impact:** party was moved to another lane. No guest details
+  logged.
+- **Status:** open. Do not infer a shared root cause with C5 lane 16
+  solely because lanes 15/16 are paired.
+
+**Working assessment:**
+
+| Category | Status | Evidence / reason |
+|---|---|---|
+| Broken bumper linkage / bracket / support | **Likely** | Staff saw what appeared to be a snapped component, and the failure is isolated to one side of one lane. |
+| Rear lock/support mechanism | **Likely** | The symptom is specifically "failed to rise", which can come from the bumper not being physically supported, locked, or guided correctly at the rear. Needs full mechanism inspection. |
+| Actuator / motor failure | **Unknown** | We do not yet know whether the motor actuates from the front and whether motion reaches the rear linkage. |
+| Wiring / sensor / controller issue | **Unknown** | No lane-grid warning, console warning, or technician test has been captured. |
+| Software / ConquerorX reservation behavior | **Unlikely from current evidence** | The reported problem is mechanical bumper movement, not a reservation import or lane-opening error. |
+
+**Safe supervisor-level checks next occurrence:**
+
+1. Keep the lane out of guest use if the bumper cannot fully rise or lower.
+2. Record whether bumper commands from the front desk or console attempt
+   to move the right bumper.
+3. Listen/observe from a safe distance: motor sound, partial movement,
+   one-sided movement, clicking, binding, or no response.
+4. Compare left bumper vs right bumper behavior on lane 15.
+5. Compare lane 15 right bumper behavior against lane 16 or another
+   known-good lane.
+6. Do not force the bumper rail by hand if a snapped component is
+   suspected.
+
+**Information to capture for maintenance / QubicaAMF:**
+
+- Whether the bumper motor/actuator energizes when commanded
+- Whether movement starts at the front but fails at the rear
+- Whether the right bumper is detached, unsupported, jammed, or blocked
+- Whether any front-desk or lane-console warning appears
+- Exact component that is broken, once maintenance identifies it
+- Whether the lane can safely run with bumpers disabled or should remain
+  out of service
+
+**Recommended priority:** **High.** Bumper failures directly affect child
+and event play, can create an unsafe or unusable lane, and should stay out
+of service until maintenance confirms the rail is supported and moves
+normally.
+
+---
+
+### C5: Lane 16 stopped acknowledging throws mid-session (OPEN)
+
+- **When:** latest observed shift, exact time intentionally not logged in
+  this public repo
+- **Lane / terminals:** lane 16, part of the 15/16 pod
+- **Symptom:** lane initially completed several frames, then stopped
+  acknowledging throws. Pins stayed knocked down without scoring, ball
+  return progression, pin reset, or advancing the game frame.
+- **Exact message text:** not captured.
+- **In-progress activity:** normal bowling session after guests were moved
+  from lane 15 due to the right-bumper issue.
+- **Recovery action so far:** lane removed from service for the evening
+  because it did not return to a usable state.
+- **Guest impact:** lane disruption after a party had already moved once.
+  No guest details logged.
+- **Status:** open and most urgent of this incident set.
+
+**Working assessment:**
+
+| Category | Status | Evidence / reason |
+|---|---|---|
+| Ball-detect / throw-detection hardware | **Likely** | The lane stopped acknowledging throws at all, so the system may not have seen the ball event needed to progress scoring and reset behavior. Needs confirmation from lane-grid state and hardware indicators. |
+| Scoring detection / pin-recognition camera | **Likely** | Pins stayed down without scoring or frame advance. A camera/read failure could prevent the system from accepting pinfall, though the simultaneous lack of reset/progression may also point earlier in the chain. |
+| Pinsetter communication / lane controller issue | **Likely** | No pin reset or ball-return progression suggests the score console, lane controller, and pinsetter may not have completed the normal throw cycle. |
+| Score console frozen / lane UI state issue | **Unknown** | We do not know whether the console UI was responsive, whether it showed a warning, or whether it needed a reboot. |
+| Pod/network issue affecting lanes 15/16 | **Unknown** | Lane 15 had a mechanical bumper issue and lane 16 had a throw-recognition/reset issue. They share a pod, power/network/controller dependencies may matter, but current evidence does not prove a shared root cause. |
+| Reservation import / front-desk opening data | **Unlikely from current evidence** | The lane played several frames first, then failed mid-session. That points away from reservation setup and toward live lane hardware/communication. |
+
+**Safe supervisor-level checks next occurrence:**
+
+1. Capture the front-desk lane-grid state before attempting recovery:
+   normal, TCS active, no comms, rebooting, out of order, warning icon,
+   or no visible warning.
+2. Capture the score-console state: responsive or frozen, current frame,
+   any warning text, whether bowler input works, and whether a mechanic
+   call can be raised.
+3. Note whether the ball return continues operating independently of
+   scoring.
+4. Note whether the pinsetter attempts any cycle after a throw.
+5. Note whether thrown balls are detected by any on-screen indicator,
+   sound, or scoring attempt.
+6. Compare lane 15 state at the same time, but keep lane 15 and lane 16
+   incident records separate unless the lane grid shows a shared warning.
+7. Avoid repeated manual cycles if pins, strings, or balls are in an
+   unsafe state. Use manager/maintenance escalation.
+
+**Information to capture for maintenance / QubicaAMF:**
+
+- Exact front-desk lane-grid state for lane 16 and lane 15 at the same
+  moment
+- Exact score-console text, icons, or absence of warnings
+- Whether the console is responsive
+- Whether ball return runs, stalls, or queues balls
+- Whether pinsetter cycles manually from authorized controls
+- Whether TCS records a call, and its exact error description if present
+- Whether any no-comms or reboot behavior occurs
+- What recovery actions were attempted and what changed after each one
+
+**Recommended priority:** **Urgent.** This produced a fully unusable lane
+after several frames and could reflect detection, controller, pinsetter
+communication, or pod dependency trouble. Escalate before returning the
+lane to guest play.
+
+---
+
+## Supervisor capture checklist for unresolved lane incidents
+
+Use this when the cause is not obvious and the lane is still safe to
+observe. Do not use this as permission to modify settings, restart
+services, open protected panels, or work inside moving equipment.
+
+| Capture item | Why it matters |
+|---|---|
+| Lane number and paired lane | Separates lane-specific mechanical problems from pod-level problems |
+| Exact lane-grid state | Distinguishes TCS, no-comms, normal-but-stuck, rebooting, and out-of-order states |
+| Exact console state | Shows whether the lane UI is alive, frozen, warning, or missing input |
+| Scoring behavior | Identifies whether throws are detected, pinfall is read, and frames advance |
+| Pinsetter behavior | Shows whether the machine cycles, partially cycles, or never receives the cycle command |
+| Ball-return behavior | Separates ball-path/mechanical return trouble from scoring-only trouble |
+| Actions attempted | Prevents repeated ineffective resets and gives technicians the sequence |
+| Recovery outcome | Shows whether the fault self-cleared, changed codes, or stayed dead |
+| Guest impact | Helps managers prioritize without storing guest identities |
+| Escalation owner | Keeps maintenance, outside technician, and QubicaAMF responsibilities clear |
+
+## Manager email draft: lanes 9, 15, and 16 follow-up
+
+Subject: ConquerorX / lane follow-up: lanes 9, 15, and 16
+
+Hi team,
+
+I want to flag three separate lane issues from the latest shift so we can
+keep the follow-up clean and avoid mixing causes before maintenance confirms
+anything.
+
+Lane 9 has a recurring pin/string tangle pattern where a rear pin can fall
+into the ball pocket. Staff observation is that the strings on that lane
+appear looser than comparable lanes, so the next step is to compare string
+tension, routing, and pinsetter setup against a known-good lane and document
+the confirmed cause.
+
+Lane 15 had a right-bumper failure. The bumper did not rise, and visual
+inspection suggested a component may have snapped. Maintenance should inspect
+the full right-bumper mechanism, including linkage/support, rear lock or
+guide points, actuator/motor response, wiring, and sensors before the lane is
+returned to service.
+
+Lane 16 is the most urgent issue. It completed several frames and then
+stopped acknowledging throws. Pins stayed down without scoring, pin reset,
+ball-return progression, or frame advance. Next time this appears, we should
+capture the front-desk lane-grid state, lane-console state, whether the
+console is responsive, whether the ball return continues, whether the
+pinsetter cycles, and any TCS/no-comms/warning text before recovery actions
+are attempted.
+
+I am keeping lanes 15 and 16 documented separately for now. They are paired,
+so shared pod, power, network, controller, or communication dependencies are
+worth checking, but there is not enough evidence yet to call it one root
+cause.
+
+Thanks,
+Carlos
+
 ## TCS (Trouble Call System): how QubicaAMF designed it
 
 Authoritative content from `Conqueror-2-385.html` through `Conqueror-2-401.html`.
