@@ -545,34 +545,33 @@ Subject: ConquerorX / lane follow-up: lanes 9, 15, and 16
 
 Hi team,
 
-I want to flag three separate lane issues from the latest shift so we can
-keep the follow-up clean and avoid mixing causes before maintenance confirms
-anything.
+I wanted to pass along three lane issues from the latest shift so management
+and maintenance have the same notes before the lanes are checked again.
 
-Lane 9 has a recurring pin/string tangle pattern where a rear pin can fall
-into the ball pocket. Staff observation is that the strings on that lane
-appear looser than comparable lanes, so the next step is to compare string
-tension, routing, and pinsetter setup against a known-good lane and document
-the confirmed cause.
+Lane 9 is still having a recurring issue where a rear pin can fall into the
+ball pocket and create a pin/string tangle. The main thing we noticed is that
+the strings on lane 9 appear looser than comparable lanes, so it would be good
+to compare that lane against a known-good lane and confirm whether string
+tension, routing, or pinsetter alignment is contributing to the tangle.
 
-Lane 15 had a right-bumper failure. The bumper did not rise, and visual
-inspection suggested a component may have snapped. Maintenance should inspect
-the full right-bumper mechanism, including linkage/support, rear lock or
-guide points, actuator/motor response, wiring, and sensors before the lane is
-returned to service.
+Lane 15 had an issue with the right bumper not rising. On visual inspection,
+it looked like a component may have snapped, but we did not confirm the exact
+part. This likely needs a full check of the right-bumper mechanism before the
+lane is used again, especially to see whether the bumper motor is trying to
+move and whether the rear support or linkage is still intact.
 
-Lane 16 is the most urgent issue. It completed several frames and then
-stopped acknowledging throws. Pins stayed down without scoring, pin reset,
-ball-return progression, or frame advance. Next time this appears, we should
-capture the front-desk lane-grid state, lane-console state, whether the
-console is responsive, whether the ball return continues, whether the
-pinsetter cycles, and any TCS/no-comms/warning text before recovery actions
-are attempted.
+Lane 16 is the one I would treat as the most urgent. The lane worked for a few
+frames, then stopped registering throws. The pins stayed down and the game did
+not score, reset the pins, return to normal ball progression, or advance the
+frame. If this happens again, the most helpful thing to capture before trying
+resets would be what the front-desk lane grid shows, what the lane console
+shows, whether the console is still responsive, whether the ball return keeps
+working, and whether the pinsetter tries to cycle at all.
 
-I am keeping lanes 15 and 16 documented separately for now. They are paired,
-so shared pod, power, network, controller, or communication dependencies are
-worth checking, but there is not enough evidence yet to call it one root
-cause.
+I am keeping lanes 15 and 16 separate for now. They are paired, so it is worth
+checking shared power, network, controller, or pod-related equipment, but the
+symptoms were different enough that I do not want to assume one root cause
+without maintenance confirming it.
 
 Thanks,
 Carlos
